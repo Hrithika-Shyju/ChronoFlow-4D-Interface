@@ -1,0 +1,51 @@
+# Week 1 — Temporal UX Research & 4-State Delta Matrix
+
+**Project:** ChronoFlow — 4D Time-Scrubbing Interface  
+**Domain:** Enterprise Version Control & Financial Auditing  
+**Milestone:** Week 1 (UX Logic & Temporal Research)
+
+---
+
+## 1. Objective
+Traditional enterprise auditing and version control tools force users to inspect historical changes through dry, linear **Activity Logs** or isolated **Version History** pages. Because these views detach edits from the live layout, reconstructing the exact state of a financial ledger at a specific timestamp creates high cognitive load.
+
+This document establishes the foundational temporal UX model for **ChronoFlow**, replacing passive log reading with a **4D Time-Scrubbing Interface** where the live dashboard itself morphs smoothly into any historical state (`T₋ₙ`).
+
+---
+
+## 2. How Users Conceptualize Time & Change
+During Week 1 research, we identified three core mental models that govern how auditors and analysts interpret historical system states:
+
+1. **Spatial Memory Over Text Memory:** Users remember *where* a KPI card, chart spike, or ledger row sits on screen far better than they remember transaction IDs or log timestamps. Preserving element coordinates during time travel dramatically lowers comprehension effort.
+2. **Continuous Cause-and-Effect:** Jumping abruptly between disconnected static snapshots breaks context. Scrubbing continuously along a timeline (similar to a video editor playhead) lets users visually see *which* edited row caused a sudden dip in the cash-flow curve.
+3. **Salience Through Contrast:** When inspecting a dense 50-row ledger, unchanged items should recede into calm visual stability, while modified or deleted items must briefly glow or take on a distinct translucent style to capture immediate attention.
+
+---
+
+## 3. Linear Activity Logs vs. 4D Time-Scrubbing
+
+| Dimension | Traditional Activity Logs | ChronoFlow 4D Interface |
+| :--- | :--- | :--- |
+| **Mental Model** | Reading a chronological text transcript (`Who edited X at 14:02`). | Scrubbing a video playhead directly over the live UI. |
+| **Spatial Context** | Lost — values appear detached from KPIs, charts, and neighboring rows. | Preserved — every mutation stays anchored in its exact screen coordinates. |
+| **Multi-Variable Correlation** | High effort — requires mentally adding/subtracting rows to estimate past totals. | Instant — KPI cards, liquidity curves, and rows update simultaneously at timestamp `t`. |
+| **Error Discovery** | Slow manual scanning through dozens of log entries. | Immediate visual salience via color-coded **Delta Glows** and **Ghost Rows**. |
+
+---
+
+## 4. The 4-State Delta Matrix
+When the global time variable changes from Present (`T₀`) to a historical timestamp (`T₋ₙ`), every UI element on the canvas resolves to one of four discrete states:
+
+| Delta State | Meaning at Scrubbed Timestamp `T₋ₙ` | Visual Token & Styling | Motion Behavior (Scrubbing Backward) |
+| :--- | :--- | :--- | :--- |
+| **Unchanged** | Existed identically at both `T₀` and `T₋ₙ`. | Standard surface & text tokens (`#111827` / `#F1F5F9`). | Static anchor — provides visual stability while surrounding elements morph. |
+| **Created** | Did **not** exist at `T₋ₙ` (added between `T₋ₙ` and `T₀`). | Emerald `#10B981` badge on entry. | Gracefully fades out (`opacity: 1 → 0`) and collapses row height to `0px`. |
+| **Modified** | Existed at `T₋ₙ`, but its value changed afterward. | Amber `#F59E0B` pulse border + inline `Past → Present` diff tooltip. | Interpolates numeric counters smoothly and glows temporarily (~600ms) to highlight the delta. |
+| **Deleted (Ghost)** | Existed at `T₋ₙ`, but was deleted before `T₀`. | Rose `#F43F5E` at `14%` fill with a `1.5px` dashed border. | Slides back into its original row index as a translucent **Ghost Row**. |
+
+---
+
+## 5. Key Takeaways for Week 2
+- **Non-Linear Time Scaling:** Enterprise ledgers often have hours of zero activity followed by intense audit spikes. Week 2 will define how the bottom Time Slider compresses idle intervals and expands high-activity clusters.
+- **Ghost Readability:** Deleted rows must remain distinguishable from active rows at a glance so auditors never mistake a historical **Ghost Row** for live financial data.
+- **Read-Only Safety:** Viewing any timestamp earlier than `T₀` must surface a clear historical lock state to prevent accidental edits in the past.
